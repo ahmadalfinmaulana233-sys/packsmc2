@@ -1,4 +1,5 @@
 
+
 name: build
 
 on:
@@ -20,13 +21,15 @@ jobs:
           java-version: 21
 
       - name: Grant execute permission
+        working-directory: packsmc-search
         run: chmod +x gradlew
 
       - name: Build JAR
+        working-directory: packsmc-search
         run: ./gradlew build
 
       - name: Upload JAR
         uses: actions/upload-artifact@v4
         with:
           name: packsmc-search
-          path: build/libs/*.jar
+          path: packsmc-search/build/libs/*.jar
